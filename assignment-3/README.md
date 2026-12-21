@@ -22,4 +22,4 @@ Then open <http://localhost:8000/> in a browser.
 
 ## Evidence
 
-`output/pdf/completion.pdf` contains the completion summary, a real browser screenshot of the cart, and the result of the browser console check. `output/screenshots/console-check.txt` records the actual browser check: zero page errors, console errors, or failed requests; invalid checkout was blocked and valid input passed.
+`output/pdf/completion.pdf` is a three-page completion report with implementation notes and five real browser screenshots covering the catalog, product detail, cart, invalid checkout, and valid checkout.

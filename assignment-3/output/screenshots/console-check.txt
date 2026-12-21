@@ -1,2 +1,0 @@
-Browser console check: no JavaScript errors or failed requests.
-Invalid checkout was blocked; valid input passed.

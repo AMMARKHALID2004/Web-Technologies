@@ -109,7 +109,19 @@ function renderProductDetail() {
   const price = detail.querySelector(".detail-price");
   const figureCaption = detail.querySelector("figcaption");
   if (title) title.textContent = product.name;
-  if (image) { image.src = product.image; image.alt = product.name; }
+  const breadcrumbCurrent = detail.querySelector(".breadcrumb .active");
+  if (breadcrumbCurrent) breadcrumbCurrent.textContent = product.name;
+  if (image) {
+    image.removeAttribute("srcset");
+    image.src = product.image;
+    image.alt = product.name;
+  }
+  const subtitle = detail.querySelector(".detail-subtitle");
+  const benefits = detail.querySelector(".detail-benefits");
+  const accordions = detail.querySelector(".detail-accordions");
+  if (subtitle && product.id !== 1) subtitle.textContent = "A best-selling skincare essential for your daily routine.";
+  if (benefits) benefits.hidden = product.id !== 1;
+  if (accordions) accordions.hidden = product.id !== 1;
   if (description) description.textContent = product.description;
   if (size) size.textContent = product.size;
   if (figureCaption) figureCaption.textContent = `${product.name} — ${product.size}`;
