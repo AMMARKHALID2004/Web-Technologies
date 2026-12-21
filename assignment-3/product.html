@@ -52,15 +52,15 @@
           <div class="header-actions">
             <button class="icon-button d-none d-xl-inline-flex" type="button" aria-label="Search (static preview)" title="Search — static preview"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
             <button class="icon-button" type="button" aria-label="Rewards (static preview)" title="Rewards — static preview"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.7 1-4.8 4.7 1.1 6.7-5.9-3.2-5.9 3.2 1.1-6.7L2.4 9.6l6.7-1Z"/></svg></button>
-            <button class="icon-button cart-button" type="button" aria-label="Shopping cart, 0 items (static preview)" title="Shopping cart — static preview">
+            <a class="icon-button cart-button" href="cart.html" aria-label="Shopping cart, 0 items">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.5 12h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-count" aria-hidden="true">0</span>
-            </button>
+            </a>
           </div>
         </div>
       </div>
     </div>
   </header>
-  <main class="site-container section-space product-detail" id="main-content">
+  <main class="site-container section-space product-detail" id="main-content" data-product-detail="1">
     <nav aria-label="Breadcrumb">
       <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="index.html">Home</a></li>
@@ -100,7 +100,7 @@
             <label class="detail-label" for="quantity">Quantity</label>
             <input class="form-control quantity-input" id="quantity" name="quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
           </div>
-          <button class="btn btn-dark detail-add-to-cart" type="button" aria-label="Add Salicylic Acid + LHA 2% Cleanser to cart">Add to Cart</button>
+          <button class="btn btn-dark detail-add-to-cart" type="button" data-add-to-cart="1" aria-label="Add Salicylic Acid + LHA 2% Cleanser to cart">Add to Cart</button>
         </div>
         <div class="detail-accordions">
           <details class="detail-accordion">
@@ -175,5 +175,6 @@
       </div>
     </div>
   </footer>
+  <script src="script.js" defer></script>
 </body>
 </html>
