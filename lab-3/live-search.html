@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Filter ten hardcoded product names live as you type.">
+  <title>Minimalist | Live Product Search - Lab 3</title>
+  <link rel="icon" type="image/png" href="assets/images/minimalist-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="live-search.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Build Your Own Bundle - Save an additional up to 15% off</div>
+  <header class="site-header">
+    <div class="site-container header-inner">
+      <a class="brand" href="https://beminimalist.co/" aria-label="Minimalist home"><img class="brand-logo" src="assets/images/minimalist-logo.png" alt="Minimalist" width="562" height="96"></a>
+      <nav class="drill-nav" aria-label="Lab drills">
+        <a href="quantity-stepper.html">Quantity</a>
+        <a href="live-search.html" aria-current="page">Live search</a>
+        <a href="email-validation.html">Email check</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">Drill 02 / input events</p>
+    <h1>Find a product</h1>
+    <p class="intro">Type a product name or ingredient. The ten-item list updates immediately without reloading the page.</p>
+    <section class="drill-card" aria-labelledby="search-label">
+      <p class="card-label">Product catalogue</p>
+      <label class="field-label" id="search-label" for="productSearch">Search products</label>
+      <input class="text-input" id="productSearch" type="search" placeholder="Try “serum” or “cream”" autocomplete="off" aria-controls="productList">
+      <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
+      <ul class="product-list" id="productList" aria-label="Matching products"></ul>
+    </section>
+    <p class="completion-note">Search is case-insensitive and filters a hardcoded array of ten product names.</p>
+  </main>
+  <footer class="site-footer"><div class="site-container"><p>Minimalist skincare shop - Web Technologies Lab 3</p></div></footer>
+</body>
+</html>

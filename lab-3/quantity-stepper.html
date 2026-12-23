@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A JavaScript quantity stepper that never goes below one.">
+  <title>Minimalist | Quantity Stepper - Lab 3</title>
+  <link rel="icon" type="image/png" href="assets/images/minimalist-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="quantity-stepper.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Build Your Own Bundle - Save an additional up to 15% off</div>
+  <header class="site-header">
+    <div class="site-container header-inner">
+      <a class="brand" href="https://beminimalist.co/" aria-label="Minimalist home"><img class="brand-logo" src="assets/images/minimalist-logo.png" alt="Minimalist" width="562" height="96"></a>
+      <nav class="drill-nav" aria-label="Lab drills">
+        <a href="quantity-stepper.html" aria-current="page">Quantity</a>
+        <a href="live-search.html">Live search</a>
+        <a href="email-validation.html">Email check</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">Drill 01 / event handling</p>
+    <h1>Quantity stepper</h1>
+    <p class="intro">Use the plus and minus buttons to adjust an item quantity. The value stays at one or higher.</p>
+    <section class="drill-card" aria-labelledby="product-title">
+      <p class="card-label">Product quantity</p>
+      <div class="product-row">
+        <img class="product-image" src="assets/images/niacinamide-serum.png" alt="Minimalist Niacinamide 10% Face Serum">
+        <div class="product-copy">
+          <h2 class="product-name" id="product-title">Niacinamide 10% Face Serum</h2>
+          <p class="price">30 ml / ₹ 539</p>
+          <div class="stepper-row" aria-label="Quantity controls">
+            <button class="stepper-button" id="decrease" type="button" aria-label="Decrease quantity">-</button>
+            <output class="stepper-value" id="quantity" aria-live="polite">1</output>
+            <button class="stepper-button" id="increase" type="button" aria-label="Increase quantity">+</button>
+          </div>
+          <p class="feedback" id="stepperStatus" role="status" aria-live="polite">Minimum quantity: 1</p>
+        </div>
+      </div>
+    </section>
+    <p class="completion-note">Try decreasing at 1, then increase the quantity. The minimum remains one.</p>
+  </main>
+  <footer class="site-footer"><div class="site-container"><p>Minimalist skincare shop - Web Technologies Lab 3</p></div></footer>
+</body>
+</html>
