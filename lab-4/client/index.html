@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Minimalist product list loaded from one Express API route.">
+  <title>Minimalist | Product API Lab 4</title>
+  <link rel="icon" type="image/png" href="assets/images/minimalist-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Build Your Own Bundle - Save an additional up to 15% off</div>
+  <header class="site-header">
+    <div class="site-container header-inner">
+      <a class="brand" href="https://beminimalist.co/" aria-label="Minimalist home">
+        <img class="brand-logo" src="assets/images/minimalist-logo.png" alt="Minimalist" width="562" height="96">
+      </a>
+      <p class="header-note">WEB TECHNOLOGIES / LAB 4</p>
+      <a class="json-link" href="/api/products">View raw JSON</a>
+    </div>
+  </header>
+  <main class="site-container" id="main-content">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Product API</p>
+      <h1 id="page-title">Our Best Sellers</h1>
+      <p>Product details load from one simple Express route.</p>
+    </section>
+    <p class="api-status" id="apiStatus" role="status" aria-live="polite">Loading products...</p>
+    <section class="product-grid" id="productGrid" aria-label="Products returned by the API" aria-live="polite"></section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-container"><p>Minimalist skincare shop - Lab 4 product API</p></div>
+  </footer>
+</body>
+</html>
