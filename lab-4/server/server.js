@@ -7,6 +7,7 @@ const port = Number(process.env.PORT) || 3001;
 const clientPath = path.resolve(__dirname, '../client');
 
 app.disable('x-powered-by');
+app.set('json spaces', 2);
 app.use('/api/products', productsRoute);
 app.use(express.static(clientPath, { extensions: ['html'] }));
 app.use((error, _req, res, _next) => {
