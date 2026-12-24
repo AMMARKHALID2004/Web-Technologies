@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create your Minimalist shop account.">
+  <title>Create Account | Minimalist</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="assets/images/minimalist-logo.png">
+</head>
+<body>
+  <header class="site-header"><div class="site-container compact-header">
+    <a class="navbar-brand" href="index.html" aria-label="Minimalist home"><img class="brand-logo" src="assets/images/minimalist-logo.png" alt="Minimalist" width="562" height="96"></a>
+    <a href="index.html#catalogue">Continue shopping</a>
+  </div></header>
+  <main class="site-container auth-page">
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h1>Create an account</h1>
+    <p>Sign up with your name, email, and a password of at least eight characters.</p>
+    <form class="auth-form" data-auth-form="register" novalidate>
+      <div class="form-field"><label for="name">Full name</label><input class="form-control" id="name" name="name" type="text" autocomplete="name" required minlength="3" maxlength="80"><span class="field-message"></span></div>
+      <div class="form-field"><label for="email">Email address</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required><span class="field-message"></span></div>
+      <div class="form-field"><label for="password">Password</label><input class="form-control" id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"><span class="field-message"></span></div>
+      <div class="form-field"><label for="password-confirm">Confirm password</label><input class="form-control" id="password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" required minlength="8"><span class="field-message"></span></div>
+      <p class="auth-message" data-auth-message aria-live="polite"></p>
+      <button class="btn btn-dark auth-submit" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+  </main>
+  <script src="auth.js" defer></script>
+</body>
+</html>
