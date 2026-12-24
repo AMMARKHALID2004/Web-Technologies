@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/assets/images/minimalist-logo.png">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main class="site-container section-space product-detail" id="main-content">
+    <% if (!product) { %>
+      <h1 class="detail-title">Product not found</h1>
+      <p>The product you requested is not available.</p>
+      <a class="back-to-products" href="/#catalogue">Back to Best Sellers</a>
+    <% } else { %>
+      <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">Home</a></li><li class="breadcrumb-item"><a href="/#catalogue">Best Sellers</a></li><li class="breadcrumb-item active" aria-current="page"><%= product.name %></li></ol></nav>
+      <div class="row g-4 g-lg-5 detail-layout">
+        <div class="col-12 col-md-6"><figure class="detail-gallery"><img class="detail-image" src="/<%= product.image %>" alt="<%= product.name %>"><span class="product-badge detail-badge"><%= product.stock === 0 ? 'Out of stock' : product.stock < lowStockLimit ? 'Low stock' : 'Best Seller' %></span><figcaption class="visually-hidden"><%= product.name %></figcaption></figure></div>
+        <section class="col-12 col-md-6 detail-content" aria-labelledby="detail-title">
+          <h1 class="detail-title" id="detail-title"><%= product.name %></h1>
+          <p class="detail-subtitle"><%= product.category %></p>
+          <p class="detail-description"><%= product.description %></p>
+          <p class="detail-size"><span class="detail-label">Category</span> <%= product.category %></p>
+          <p class="detail-price">₹ <%= product.price.toFixed(2) %></p>
+          <p class="detail-tax"><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
+          <a class="back-to-products" href="/#catalogue">← Back to Best Sellers</a>
+        </section>
+      </div>
+    <% } %>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

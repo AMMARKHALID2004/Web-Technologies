@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/assets/images/minimalist-logo.png">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="site-container section-space admin-page" id="main-content">
+    <p class="eyebrow">Minimalist / Store administration</p>
+    <div class="admin-heading-row">
+      <div><h1 class="detail-title">Product management</h1><p class="admin-intro">Manage the products shown in the shop catalogue.</p></div>
+      <a class="btn btn-dark" href="/admin/products/new">Add a product</a>
+    </div>
+    <% if (!products.length) { %>
+      <p>No products are in the catalogue yet.</p>
+    <% } else { %>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col">Actions</th></tr></thead>
+          <tbody>
+            <% products.forEach((product) => { %>
+              <tr>
+                <td><span class="admin-product-name"><%= product.name %></span></td>
+                <td><%= product.category %></td>
+                <td>₹ <%= product.price.toFixed(2) %></td>
+                <td><%= product.stock %></td>
+                <td class="admin-actions">
+                  <a class="btn btn-outline-dark btn-sm" href="/admin/products/<%= product._id %>/edit">Edit</a>
+                  <form method="post" action="/admin/products/<%= product._id %>/delete">
+                    <button class="btn btn-outline-danger btn-sm" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

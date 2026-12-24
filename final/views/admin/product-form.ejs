@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/assets/images/minimalist-logo.png">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="site-container section-space admin-page" id="main-content">
+    <p class="eyebrow">Minimalist / Store administration</p>
+    <h1 class="detail-title"><%= heading %></h1>
+    <% if (validationMessages.length) { %>
+      <div class="form-errors" role="alert"><p>Please correct these fields:</p><ul><% validationMessages.forEach((message) => { %><li><%= message %></li><% }) %></ul></div>
+    <% } %>
+    <form class="product-admin-form" method="post" action="<%= formAction %>">
+      <label for="product-name">Product name</label>
+      <input class="form-control" id="product-name" name="name" type="text" value="<%= values.name %>" required maxlength="120">
+
+      <label for="product-price">Price</label>
+      <input class="form-control" id="product-price" name="price" type="number" min="0" step="0.01" value="<%= values.price %>" required>
+
+      <label for="product-category">Category</label>
+      <select class="form-select" id="product-category" name="category" required>
+        <option value="">Choose a category</option>
+        <% if (values.category && !categories.includes(values.category)) { %><option value="<%= values.category %>" selected><%= values.category %></option><% } %>
+        <% categories.forEach((category) => { %><option value="<%= category %>" <%= values.category === category ? 'selected' : '' %>><%= category %></option><% }) %>
+      </select>
+
+      <label for="product-image">Image path</label>
+      <input class="form-control" id="product-image" name="image" type="text" value="<%= values.image %>" placeholder="assets/images/product-image.png">
+
+      <label for="product-description">Description</label>
+      <textarea class="form-control" id="product-description" name="description" rows="4"><%= values.description %></textarea>
+
+      <label for="product-stock">Stock quantity</label>
+      <input class="form-control" id="product-stock" name="stock" type="number" min="0" step="1" value="<%= values.stock %>">
+
+      <div class="product-form-actions">
+        <button class="btn btn-dark" type="submit">Save product</button>
+        <a class="btn btn-outline-dark" href="/admin/products">Cancel</a>
+      </div>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop science-backed skincare from Minimalist.">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/assets/images/minimalist-logo.png">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main id="main-content">
+    <h1 class="visually-hidden">Minimalist — Honest, Authentic &amp; Affordable Beauty</h1>
+    <section class="hero" aria-label="Kojic and Mandelic body lotion launch">
+      <a class="hero-link" href="#catalogue">
+        <picture>
+          <source media="(min-width: 768px)" srcset="/assets/images/hero-desktop.png" width="1600" height="384">
+          <img src="/assets/images/hero-mobile.png" alt="Kojic + Mandelic 2.5% Body Lotion — new launch. Targeted body pigmentation care." width="767" height="920" fetchpriority="high">
+        </picture>
+      </a>
+    </section>
+    <section class="site-container section-space" id="catalogue" aria-labelledby="catalogue-title">
+      <h2 class="section-title" id="catalogue-title">Our Best Sellers</h2>
+      <form class="catalogue-search" method="get" action="/" aria-label="Search and filter products">
+        <label class="catalogue-search-field" for="search-products">Search products
+          <input class="form-control" id="search-products" type="search" name="q" value="<%= q %>" placeholder="Search by product name">
+        </label>
+        <label class="catalogue-search-field" for="category-filter">Category
+          <select class="form-select" id="category-filter" name="category">
+            <option value="">All categories</option>
+            <% categories.forEach((option) => { %><option value="<%= option %>" <%= category === option ? 'selected' : '' %>><%= option %></option><% }) %>
+          </select>
+        </label>
+        <label class="catalogue-search-field" for="sort-products">Sort by
+          <select class="form-select" id="sort-products" name="sort">
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+            <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+            <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+          </select>
+        </label>
+        <button class="btn btn-dark catalogue-search-submit" type="submit">Apply</button>
+      </form>
+      <p class="catalogue-count" aria-live="polite">Showing <%= shownCount %> of <%= totalCount %> products</p>
+      <% if (!totalCount && !q && !category) { %>
+        <p class="catalogue-status">No products available</p>
+      <% } else if (!totalCount) { %>
+        <p class="catalogue-status">No products match your search</p>
+      <% } else { %>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4 product-grid">
+          <% products.forEach((product) => { %>
+            <div class="col">
+              <article class="card product-card h-100">
+                <a class="product-image-link" href="/products/<%= product._id %>">
+                  <img class="card-img-top product-image" src="/<%= product.image %>" alt="<%= product.name %>" loading="lazy">
+                  <span class="product-badge"><%= product.stock === 0 ? 'Out of stock' : product.stock < lowStockLimit ? 'Low stock' : 'Best Seller' %></span>
+                </a>
+                <div class="card-body product-info">
+                  <h3 class="product-name"><a href="/products/<%= product._id %>"><%= product.name %></a></h3>
+                  <p class="product-concern"><%= product.description %></p>
+                  <p class="product-size"><%= product.category %></p>
+                  <p class="product-price">₹ <%= product.price.toFixed(2) %></p>
+                </div>
+              </article>
+            </div>
+          <% }) %>
+        </div>
+        <nav class="product-pagination" aria-label="Product pages">
+          <% if (previousHref) { %><a class="page-direction" href="<%= previousHref %>">Previous</a><% } else { %><span class="page-direction disabled">Previous</span><% } %>
+          <ul class="pagination-list">
+            <% pages.forEach((item) => { %>
+              <li><% if (item.number === page) { %><span class="page-number active" aria-current="page"><%= item.number %></span><% } else { %><a class="page-number" href="<%= item.href %>"><%= item.number %></a><% } %></li>
+            <% }) %>
+          </ul>
+          <% if (nextHref) { %><a class="page-direction" href="<%= nextHref %>">Next</a><% } else { %><span class="page-direction disabled">Next</span><% } %>
+        </nav>
+      <% } %>
+    </section>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>
