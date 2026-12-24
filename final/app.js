@@ -1,6 +1,7 @@
 const path = require('path');
 require('dotenv').config();
 const express = require('express');
+const { connectDatabase } = require('./config/db');
 const storeRoutes = require('./routes/store');
 
 const app = express();
@@ -18,6 +19,18 @@ app.use((req, res, next) => {
 });
 app.use('/', storeRoutes);
 
-app.listen(port, () => {
-  console.log(`Minimalist shop listening on port ${port}`);
-});
+async function start() {
+  try {
+    await connectDatabase();
+    app.listen(port, '127.0.0.1', () => {
+      console.log(`Minimalist shop listening on http://127.0.0.1:${port}`);
+    });
+  } catch (error) {
+    console.error(`Could not connect to MongoDB: ${error.message}`);
+    process.exitCode = 1;
+  }
+}
+
+if (require.main === module) start();
+
+module.exports = { app, start };
