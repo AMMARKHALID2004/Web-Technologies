@@ -23,8 +23,30 @@
     </section>
     <section class="site-container section-space" id="catalogue" aria-labelledby="catalogue-title">
       <h2 class="section-title" id="catalogue-title">Our Best Sellers</h2>
-      <% if (!products.length) { %>
+      <form class="catalogue-search" method="get" action="/" aria-label="Search and filter products">
+        <label class="catalogue-search-field" for="search-products">Search products
+          <input class="form-control" id="search-products" type="search" name="q" value="<%= q %>" placeholder="Search by product name">
+        </label>
+        <label class="catalogue-search-field" for="category-filter">Category
+          <select class="form-select" id="category-filter" name="category">
+            <option value="">All categories</option>
+            <% categories.forEach((option) => { %><option value="<%= option %>" <%= category === option ? 'selected' : '' %>><%= option %></option><% }) %>
+          </select>
+        </label>
+        <label class="catalogue-search-field" for="sort-products">Sort by
+          <select class="form-select" id="sort-products" name="sort">
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+            <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+            <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+          </select>
+        </label>
+        <button class="btn btn-dark catalogue-search-submit" type="submit">Apply</button>
+      </form>
+      <p class="catalogue-count" aria-live="polite">Showing <%= shownCount %> of <%= totalCount %> products</p>
+      <% if (!totalCount && !q && !category) { %>
         <p class="catalogue-status">No products available</p>
+      <% } else if (!totalCount) { %>
+        <p class="catalogue-status">No products match your search</p>
       <% } else { %>
         <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4 product-grid">
           <% products.forEach((product) => { %>
@@ -44,6 +66,15 @@
             </div>
           <% }) %>
         </div>
+        <nav class="product-pagination" aria-label="Product pages">
+          <% if (previousHref) { %><a class="page-direction" href="<%= previousHref %>">Previous</a><% } else { %><span class="page-direction disabled">Previous</span><% } %>
+          <ul class="pagination-list">
+            <% pages.forEach((item) => { %>
+              <li><% if (item.number === page) { %><span class="page-number active" aria-current="page"><%= item.number %></span><% } else { %><a class="page-number" href="<%= item.href %>"><%= item.number %></a><% } %></li>
+            <% }) %>
+          </ul>
+          <% if (nextHref) { %><a class="page-direction" href="<%= nextHref %>">Next</a><% } else { %><span class="page-direction disabled">Next</span><% } %>
+        </nav>
       <% } %>
     </section>
   </main>

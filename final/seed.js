@@ -3,9 +3,13 @@ const mongoose = require('mongoose');
 const { connectDatabase } = require('./config/db');
 const Product = require('./models/Product');
 const products = require('./seeds/products');
+const { PRODUCT_COUNT } = require('./config/exam');
 
 async function seed() {
   try {
+    if (products.length !== PRODUCT_COUNT) {
+      throw new Error(`The seed list must contain exactly ${PRODUCT_COUNT} products.`);
+    }
     await connectDatabase();
     await Product.deleteMany({});
     const inserted = await Product.insertMany(products);

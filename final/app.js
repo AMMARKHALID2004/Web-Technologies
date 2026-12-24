@@ -2,6 +2,7 @@ const path = require('path');
 require('dotenv').config();
 const express = require('express');
 const { connectDatabase } = require('./config/db');
+const { LOW_STOCK_LIMIT } = require('./config/exam');
 const storeRoutes = require('./routes/store');
 
 const app = express();
@@ -14,7 +15,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use((req, res, next) => {
   res.locals.isAdmin = Boolean(req.session && req.session.isAdmin);
   res.locals.isAdminPage = req.path.startsWith('/admin');
-  res.locals.lowStockLimit = 3;
+  res.locals.lowStockLimit = LOW_STOCK_LIMIT;
   next();
 });
 app.use('/', storeRoutes);
