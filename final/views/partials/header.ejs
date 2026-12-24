@@ -41,3 +41,7 @@
     </div>
   </div>
 </header>
+<div class="site-container flash-stack" aria-live="polite">
+  <% (successMessages || []).forEach((message) => { %><p class="flash-message flash-success" role="status"><%= message %></p><% }) %>
+  <% (errorMessages || []).forEach((message) => { %><p class="flash-message flash-error" role="alert"><%= message %></p><% }) %>
+</div>

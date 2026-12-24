@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/assets/images/minimalist-logo.png">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="site-container section-space admin-page" id="main-content">
+    <p class="eyebrow">Minimalist / Store administration</p>
+    <h1 class="detail-title">Admin login</h1>
+    <p class="admin-intro">Sign in to manage products in the shop catalogue.</p>
+    <form class="admin-form" method="post" action="/admin/login">
+      <label for="admin-password">Admin password</label>
+      <input class="form-control" id="admin-password" name="password" type="password" autocomplete="current-password" required>
+      <% if (loginError) { %><p class="field-message login-error" role="alert"><%= loginError %></p><% } %>
+      <button class="btn btn-dark" type="submit">Log in</button>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

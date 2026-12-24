@@ -395,6 +395,21 @@ summary:focus-visible {
 .page-number.active { border-color: var(--color-ink); background: var(--color-ink); color: #fff; }
 .page-direction.disabled { color: #999; }
 
+.admin-page { max-width: 60rem; min-height: 28rem; }
+.admin-intro { max-width: 40rem; margin-bottom: 1.5rem; color: var(--color-muted); }
+.admin-form { display: grid; max-width: 28rem; gap: .65rem; }
+.admin-form label { font-weight: 700; }
+.admin-form .form-control { min-height: 2.75rem; }
+.admin-form .btn { justify-self: start; min-width: 9rem; margin-top: .5rem; }
+.login-error { margin: .1rem 0; }
+.flash-stack:empty { display: none; }
+.flash-stack { padding-top: .75rem; }
+.flash-message { margin: 0; padding: .75rem 1rem; border: 1px solid var(--color-line); }
+.flash-message + .flash-message { margin-top: .5rem; }
+.flash-success { border-color: #b7d9c1; background: #eff8f1; color: #1e5630; }
+.flash-error { border-color: #e8b8b8; background: #fff1f1; color: #842323; }
+.header-logout { margin: 0; }
+
 @media (max-width: 767.98px) {
   .catalogue-search { grid-template-columns: 1fr; }
   .catalogue-search-submit { width: 100%; }
