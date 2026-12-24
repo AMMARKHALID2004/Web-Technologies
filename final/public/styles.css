@@ -409,6 +409,34 @@ summary:focus-visible {
 .flash-success { border-color: #b7d9c1; background: #eff8f1; color: #1e5630; }
 .flash-error { border-color: #e8b8b8; background: #fff1f1; color: #842323; }
 .header-logout { margin: 0; }
+.admin-heading-row { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.admin-heading-row .detail-title { margin-bottom: .3rem; }
+.admin-heading-row .btn { flex: 0 0 auto; margin-top: .5rem; }
+.admin-table-wrap { overflow-x: auto; border: 1px solid var(--color-line); }
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th,
+.admin-table td { padding: .8rem .75rem; border-bottom: 1px solid var(--color-line); text-align: left; vertical-align: middle; }
+.admin-table th { background: var(--color-soft); font-size: .85rem; }
+.admin-product-name { font-weight: 700; }
+.admin-actions { display: flex; align-items: center; gap: .4rem; white-space: nowrap; }
+.admin-actions form { margin: 0; }
+.product-admin-form { display: grid; grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr); align-items: center; gap: .7rem 1rem; max-width: 52rem; }
+.product-admin-form > label { font-weight: 700; }
+.product-admin-form .form-control,
+.product-admin-form .form-select { min-height: 2.75rem; border-radius: .2rem; }
+.product-admin-form textarea.form-control { min-height: 7rem; }
+.product-form-actions { display: flex; gap: .65rem; grid-column: 2; margin-top: .5rem; }
+.form-errors { max-width: 52rem; margin-bottom: 1.25rem; padding: .9rem 1rem; border: 1px solid #e8b8b8; background: #fff1f1; color: #842323; }
+.form-errors p { margin-bottom: .25rem; font-weight: 700; }
+.form-errors ul { margin: 0; padding-left: 1.25rem; }
+
+@media (max-width: 575.98px) {
+  .admin-heading-row { flex-direction: column; }
+  .product-admin-form { grid-template-columns: 1fr; gap: .35rem; }
+  .product-admin-form .form-control,
+  .product-admin-form .form-select { margin-bottom: .55rem; }
+  .product-form-actions { grid-column: 1; }
+}
 
 @media (max-width: 767.98px) {
   .catalogue-search { grid-template-columns: 1fr; }
