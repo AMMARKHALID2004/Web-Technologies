@@ -18,6 +18,15 @@ app.use((req, res, next) => {
   next();
 });
 app.use('/', storeRoutes);
+app.use((_req, res) => {
+  res.status(404).render('not-found', {
+    title: 'Page not found | Minimalist', message: 'Page not found', description: 'We could not find the page you requested.'
+  });
+});
+app.use((error, _req, res, _next) => {
+  console.error(error);
+  res.status(500).render('server-error', { title: 'Something went wrong | Minimalist' });
+});
 
 async function start() {
   try {
